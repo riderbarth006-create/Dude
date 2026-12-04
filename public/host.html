@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Broddster Trivia — Host</title><link rel="stylesheet" href="/style.css"></head><body><main class="wrap">
+<div class="brand"><img class="badge" src="/assets/logo.png" alt="Broddster smiley logo"><div><strong>BRODDSTER LIVE</strong><small>BIRTHDAY TRIVIA SHOW</small></div></div>
+
+<div class="audio-dock" aria-label="Audio controls">
+  <button type="button" id="musicToggle" class="audio-button" aria-pressed="false">♫ Music: Off</button>
+  <button type="button" id="sfxToggle" class="audio-button" aria-pressed="true">♪ Sounds: On</button>
+  <label class="volume-control">Music <input id="musicVolume" type="range" min="0" max="100" value="22"></label>
+  <label class="volume-control">SFX <input id="sfxVolume" type="range" min="0" max="100" value="65"></label>
+</div>
+
+<div class="eyebrow">Host control room</div><h1>Run the trivia.</h1><p>Start the room, show the PIN to viewers, and control each question from this phone.</p>
+<section id="setup" class="card"><h2>Build your quiz</h2><p class="small">Add your own channel-specific questions. You can edit or remove them before starting.</p>
+<div class="row"><div><label for="time">Seconds per question</label><select id="time"><option>15</option><option selected>20</option><option>30</option><option>45</option></select></div><div><label for="title">Show title</label><input id="title" value="The Broddster Archives" maxlength="50"></div></div>
+<div id="editor"></div><div class="row"><button id="add" class="secondary">＋ Add question</button><button id="start">Start game &amp; create PIN</button></div><p id="setupMsg" class="error"></p>
+</section>
+<section id="game" class="hidden">
+<div class="card"><div class="row"><div><span class="status live">● LIVE GAME</span><p class="small">Players join at <b>this website's /play page</b></p></div><div class="pin" id="pin">------</div></div><p class="small" style="text-align:center">GAME PIN — show this to the audience</p></div>
+<div class="card"><div class="row"><span class="status" id="progress">LOBBY</span><span class="status" id="count">0 players</span></div><h2 id="qTitle">Waiting for players</h2><div id="qText" class="question">Get everyone connected!</div><div id="hostAnswers" class="answers"></div><p id="hostInfo" class="muted">When everyone has joined, start the first question.</p>
+<div class="row"><button id="reveal" class="secondary" disabled>Reveal answer</button><button id="next">Start first question</button></div></div>
+<div id="finalPodium" class="card hidden"></div><div class="card"><h2 id="rankTitle">Live leaderboard</h2><div id="scores" class="list"><p class="muted">No players yet.</p></div></div>
+<div class="row"><button id="reset" class="danger">Reset scores / lobby</button><button id="newGame" class="secondary">Back to quiz editor</button></div>
+</section>
+</main><script src="/socket.io/socket.io.js"></script><script src="/audio.js"></script><script src="/rankings.js"></script><script src="/host.js"></script></body></html>

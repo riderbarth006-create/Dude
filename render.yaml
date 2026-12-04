@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: broddster-birthday-trivia
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
